@@ -1,0 +1,50 @@
+name: Visual tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    # Chromium and its system fonts come from the image; the tag matches the Playwright version
+    # that Viewev pins (playwright-core 1.60.0).
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the target branch ref and merge base must be present
+
+      # The container user differs from the checkout owner; Viewev creates a Git worktree for
+      # the target branch, so Git must trust the workspace.
+      - name: Trust the workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Install and build the pull request UI.
+      - run: npm ci
+      - run: npm run build-storybook
+
+      - name: Check the Viewev setup
+        run: npx viewev doctor
+
+      # GITHUB_BASE_REF selects the target branch automatically. Viewev builds that ref with
+      # reference.build (see viewev.config.mjs) and compares both captures.
+      - name: Run visual tests
+        run: npx viewev test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewev-report
+          path: .viewev/report
+          if-no-files-found: warn
