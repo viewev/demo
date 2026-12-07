@@ -32,18 +32,9 @@ jobs:
 
       # Install the workspace and build the Storybook of every package (react, web-components).
       - run: npm ci
-
-      # TEMPORARY diagnostics: Nx swallowed the Storybook error, so run the builds directly.
-      - name: Diagnose environment
-        run: |
-          node --version
-          npm --version
-          ls -la node_modules/.bin | grep -E 'storybook|nx|vite' || true
-          ls -a packages/react packages/web-components
-      - name: Build Storybook (react)
-        run: npm run build-storybook --workspace @viewev-demo/react
-      - name: Build Storybook (web-components)
-        run: npm run build-storybook --workspace @viewev-demo/web-components
+      - name: Build Storybook
+        # --verbose prints the underlying Storybook error instead of just the failed Nx tasks.
+        run: npm run build-storybook -- --verbose --skip-nx-cache
 
       - name: Check the Viewev setup
         run: npx nx run-many -t viewev-doctor
