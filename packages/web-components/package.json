@@ -1,0 +1,24 @@
+{
+  "name": "@viewev-demo/web-components",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lit web components (wc-button) with Storybook and Viewev visual regression testing.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6007",
+    "build-storybook": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit",
+    "viewev-doctor": "viewev doctor",
+    "viewev-test": "viewev test"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@storybook/web-components": "^8.6.14",
+    "@storybook/web-components-vite": "^8.6.14",
+    "storybook": "^8.6.14",
+    "vite": "^5.4.11"
+  }
+}

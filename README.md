@@ -1,25 +1,35 @@
 # viewev-demo
 
-A tiny component library (one `Button`, two stories) used to demo
-[Viewev](https://github.com/viewev/viewev) visual regression testing in GitHub Actions.
+An [Nx](https://nx.dev) monorepo used to demo [Viewev](https://github.com/viewev/viewev) visual
+regression testing in GitHub Actions. Each package has its own Storybook and its own Viewev config.
+
+| Package | Path | Contents | Storybook |
+| --- | --- | --- | --- |
+| `@viewev-demo/react` | `packages/react` | React `Button`, 2 stories | http://localhost:6006 |
+| `@viewev-demo/web-components` | `packages/web-components` | Lit `wc-button`, 2 stories | http://localhost:6007 |
 
 ## Local development
 
 ```bash
 npm install
-npm run storybook          # Storybook on http://localhost:6006
-npm run build-storybook    # static build in storybook-static/
+npm run storybook:react             # React Storybook on :6006
+npm run storybook:web-components    # web components Storybook on :6007
+npm run build-storybook             # builds both (cached by Nx)
+npm run typecheck
 ```
+
+Run a single package with Nx, e.g. `npx nx run @viewev-demo/react:build-storybook`.
 
 ## Visual tests
 
-Viewev `0.1.0-beta.5` is installed as a dev dependency and configured in `viewev.config.mjs`.
+Viewev is a root dev dependency and configured per package in
+`packages/<name>/viewev.config.mjs`. `viewev-test` depends on `build-storybook`, so Nx builds first.
 
 ```bash
 npx playwright@1.60.0 install chromium   # once, for local runs
-npm run build-storybook
-npm run viewev:doctor
-npm run viewev:test                      # compares with origin/main, report in .viewev/report
+npm run viewev:doctor                    # both packages
+npm run viewev:test                      # both packages, reports in packages/<name>/.viewev/report
+npx nx run @viewev-demo/web-components:viewev-test   # one package
 ```
 
 Local screenshots can differ slightly from CI (fonts, OS). CI runs inside the
@@ -28,11 +38,13 @@ branch in the same environment, so only that comparison matters.
 
 ## CI
 
-- `.github/workflows/visual-tests.yml` runs on every pull request with read-only permissions and
-  uploads `.viewev/report` as the `viewev-report` artifact.
+- `.github/workflows/visual-tests.yml` runs on every pull request with read-only permissions, runs
+  the visual tests of both packages and uploads `viewev-report-react` and
+  `viewev-report-web-components` artifacts.
 - `.github/workflows/viewev-pages.yml` runs from the default branch after the visual test workflow
-  completes, publishes the report to `gh-pages` under `pr/<number>/`, comments on the PR with the
-  link, and deletes `pr/<number>/` when the PR is merged or closed.
+  completes, publishes each report to `gh-pages` under `pr/<number>/<package>/`, comments on the PR
+  with the links, sets a `viewev/report/<package>` status per package, and deletes `pr/<number>/`
+  when the PR is merged or closed.
 
 ### One-time setup
 

@@ -30,21 +30,29 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      # Install and build the pull request UI.
+      # Install the workspace and build the Storybook of every package (react, web-components).
       - run: npm ci
-      - run: npm run build-storybook
+      - run: npx nx run-many -t build-storybook
 
       - name: Check the Viewev setup
-        run: npx viewev doctor
+        run: npx nx run-many -t viewev-doctor
 
       # GITHUB_BASE_REF selects the target branch automatically. Viewev builds that ref with
-      # reference.build (see viewev.config.mjs) and compares both captures.
+      # reference.build (see each package's viewev.config.mjs) and compares both captures.
+      # --nx-bail=false keeps going so both packages always produce a report.
       - name: Run visual tests
-        run: npx viewev test
+        run: npx nx run-many -t viewev-test --nx-bail=false
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: viewev-report
-          path: .viewev/report
+          name: viewev-report-react
+          path: packages/react/.viewev/report
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewev-report-web-components
+          path: packages/web-components/.viewev/report
           if-no-files-found: warn
