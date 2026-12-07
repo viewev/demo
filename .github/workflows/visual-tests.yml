@@ -33,7 +33,8 @@ jobs:
       # Install the workspace and build the Storybook of every package (react, web-components).
       - run: npm ci
       - name: Build Storybook
-        run: npm run build-storybook
+        # --verbose prints the underlying Storybook error instead of just the failed Nx tasks.
+        run: npm run build-storybook -- --verbose --skip-nx-cache
 
       - name: Check the Viewev setup
         run: npx nx run-many -t viewev-doctor
