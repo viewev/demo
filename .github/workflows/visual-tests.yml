@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - name: Build Storybook
         # --verbose prints the underlying Storybook error instead of just the failed Nx tasks.
-        run: npm run build-storybook -- --verbose --skip-nx-cache
+        run: npm run build-storybook
 
       - name: Check the Viewev setup
         run: npx nx run-many -t viewev-doctor
