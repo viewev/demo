@@ -14,7 +14,7 @@
   "scripts": {
     "storybook:react": "nx run @viewev-demo/react:storybook",
     "storybook:web-components": "nx run @viewev-demo/web-components:storybook",
-    "build-storybook": "nx run-many -t build-storybook",
+    "build-storybook": "NX_DAEMON=false NX_ISOLATE_PLUGINS=false nx run-many -t build-storybook",
     "typecheck": "nx run-many -t typecheck",
     "viewev:doctor": "nx run-many -t viewev-doctor",
     "viewev:test": "nx run-many -t viewev-test"
