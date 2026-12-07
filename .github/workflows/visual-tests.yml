@@ -32,7 +32,8 @@ jobs:
 
       # Install the workspace and build the Storybook of every package (react, web-components).
       - run: npm ci
-      - run: npx nx run-many -t build-storybook
+      - name: Build Storybook
+        run: npm run build-storybook
 
       - name: Check the Viewev setup
         run: npx nx run-many -t viewev-doctor
