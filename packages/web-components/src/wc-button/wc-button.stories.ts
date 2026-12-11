@@ -22,13 +22,13 @@ type Story = StoryObj<WcButtonArgs>;
 export const Primary: Story = {
   args: {
     variant: 'primary',
-    label: 'Primary web component button',
+    label: 'Primary Button',
   },
 };
 
 export const Secondary: Story = {
   args: {
     variant: 'secondary',
-    label: 'Secondary web component button',
+    label: 'Secondary Button',
   },
 };
