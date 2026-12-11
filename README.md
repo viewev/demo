@@ -36,6 +36,30 @@ Local screenshots can differ slightly from CI (fonts, OS). CI runs inside the
 `mcr.microsoft.com/playwright:v1.60.0-noble` container and captures both the PR and its target
 branch in the same environment, so only that comparison matters.
 
+## Carbon themes
+
+Both Buttons read [Carbon](https://carbondesignsystem.com) theme tokens (`var(--cds-*)`), and each
+Storybook can render them in all four Carbon themes: White, Gray 10 (`g10`), Gray 90 (`g90`) and
+Gray 100 (`g100`).
+
+- `packages/<name>/.storybook/carbon-theme.scss` emits the tokens of each theme from
+  `@carbon/styles`, keyed on the `data-carbon-theme` attribute of `<html>`.
+- `packages/<name>/.storybook/preview.ts` adds a **Carbon theme** toolbar item (the `theme`
+  global) and a decorator that copies it to that attribute.
+- `viewev.config.mjs` lists the themes. Viewev captures every story once per theme, with ids like
+  `components-button--primary@g100`, sets the `theme` global through the story URL, and waits for
+  `html[data-carbon-theme="<theme>"]` before each screenshot so a theme that was not applied fails
+  the scenario.
+
+```bash
+npx nx run @viewev-demo/react:viewev-test -- --theme g100   # one theme
+npm run viewev:doctor                                     # also checks that the themes differ
+```
+
+The `themes` option needs a Viewev release that includes it. In the pull request that introduces
+the themes, the target branch has no theme decorator, so its captures are expected to fail the
+`verify` check and the run reports errors; later pull requests compare like with like.
+
 ## CI
 
 - `.github/workflows/visual-tests.yml` runs on every pull request with read-only permissions, runs

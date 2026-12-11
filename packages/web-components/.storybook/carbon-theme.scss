@@ -1,0 +1,31 @@
+// Carbon's four themes as CSS custom properties (--cds-*). The theme decorator in preview.ts sets
+// the data-carbon-theme attribute on <html>; the matching block below then defines every token,
+// so anything that reads var(--cds-*) follows the theme, including inside shadow DOM.
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/themes';
+
+:root {
+  @include theme.theme(themes.$white);
+}
+
+[data-carbon-theme='white'] {
+  @include theme.theme(themes.$white);
+}
+
+[data-carbon-theme='g10'] {
+  @include theme.theme(themes.$g10);
+}
+
+[data-carbon-theme='g90'] {
+  @include theme.theme(themes.$g90);
+}
+
+[data-carbon-theme='g100'] {
+  @include theme.theme(themes.$g100);
+}
+
+// The canvas takes the theme's page background and text color.
+[data-carbon-theme] {
+  background-color: theme.$background;
+  color: theme.$text-primary;
+}

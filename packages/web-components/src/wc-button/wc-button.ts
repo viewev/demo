@@ -14,6 +14,9 @@ export class WcButton extends LitElement {
     type: { type: String },
   };
 
+  // Colors come from Carbon's theme tokens (--cds-*), which the Storybook preview defines for the
+  // white, g10, g90 and g100 themes. Custom properties inherit into the shadow root. The fallbacks
+  // are the White theme's values, so the button looks the same where no Carbon theme is loaded.
   static styles = css`
     :host {
       display: inline-block;
@@ -29,27 +32,28 @@ export class WcButton extends LitElement {
       font-weight: 600;
       line-height: 1.25;
       cursor: pointer;
-      background: #0f62fe;
-      color: #ffffff;
+      background: var(--cds-button-primary, #0f62fe);
+      color: var(--cds-text-on-color, #ffffff);
     }
 
     .button:hover {
-      background: #0050e6;
+      background: var(--cds-button-primary-hover, #0050e6);
     }
 
     .button:focus-visible {
-      outline: 2px solid #0f62fe;
+      outline: 2px solid var(--cds-focus, #0f62fe);
       outline-offset: 2px;
     }
 
     :host([variant='secondary']) .button {
-      background: #ffffff;
-      color: #0f62fe;
-      border-color: #0f62fe;
+      background: transparent;
+      color: var(--cds-button-tertiary, #0f62fe);
+      border-color: var(--cds-button-tertiary, #0f62fe);
     }
 
     :host([variant='secondary']) .button:hover {
-      background: #edf5ff;
+      background: var(--cds-button-tertiary-hover, #edf5ff);
+      color: var(--cds-text-inverse, #0f62fe);
     }
 
     .button:disabled {
