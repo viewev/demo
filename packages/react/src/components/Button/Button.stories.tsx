@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     variant: 'primary',
-    children: 'Primary Button Variant',
+    children: 'Primary Button',
   },
 };
 
